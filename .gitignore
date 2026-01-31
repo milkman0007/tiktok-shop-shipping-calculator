@@ -1,0 +1,24 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor directories
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Terminal output files (auto-generated)
+terminals/
+
+# Agent files (auto-generated)
+agent-tools/
+agent-transcripts/
+
+# MCP configuration (local)
+mcps/
+
+# Temp files
+*.tmp
+*.temp
+*.log

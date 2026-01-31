@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop Shipping Calculator - FBS vs FBT</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TikTok Shop Shipping Calculator</h1>
+            <p class="subtitle">Compare FBS (Fulfilled by Seller) vs FBT (Fulfilled by TikTok) costs</p>
+            <button id="theme-toggle" class="theme-btn" title="Toggle dark/light mode">
+                <span class="sun-icon">&#9728;</span>
+                <span class="moon-icon">&#9790;</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="calculator-grid">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <div class="card">
+                        <h2>Product Information</h2>
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name" value="Rugged Ranch Mouseinator Live Catch & Release Mouse Trap" placeholder="Enter product name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weight">Actual Weight (lb)</label>
+                                <input type="number" id="weight" value="2.00" step="0.01" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="cogs">Product Cost (COGS)</label>
+                                <div class="input-with-prefix">
+                                    <span class="prefix">$</span>
+                                    <input type="number" id="cogs" value="10.00" step="0.01" min="0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Dimensions (inches)</label>
+                            <div class="dimension-inputs">
+                                <input type="number" id="length" value="10" step="0.1" min="0" placeholder="L">
+                                <span class="dimension-separator">x</span>
+                                <input type="number" id="width" value="7" step="0.1" min="0" placeholder="W">
+                                <span class="dimension-separator">x</span>
+                                <input type="number" id="height" value="2" step="0.1" min="0" placeholder="H">
+                            </div>
+                        </div>
+                        <div class="calculated-info">
+                            <div class="info-item">
+                                <span class="info-label">Volume:</span>
+                                <span id="volume-display">140.0 in³</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Dimensional Weight:</span>
+                                <span id="dim-weight-display">0.84 lb</span>
+                            </div>
+                            <div class="info-item highlight">
+                                <span class="info-label">Chargeable Weight:</span>
+                                <span id="chargeable-weight-display">2.00 lb</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Order Details</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" value="1" min="1" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="zip-code">Customer Zip (optional)</label>
+                                <input type="text" id="zip-code" value="77434" placeholder="e.g., 77434">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>FBS Label Cost</h2>
+                        <div class="form-group">
+                            <label for="fbs-label-cost">TikTok Label Cost</label>
+                            <div class="input-with-prefix">
+                                <span class="prefix">$</span>
+                                <input type="number" id="fbs-label-cost" value="6.22" step="0.01" min="0">
+                            </div>
+                            <small class="help-text">Enter the shipping label cost TikTok charges you</small>
+                        </div>
+                    </div>
+
+                    <div class="card collapsible">
+                        <h2 class="collapsible-header">
+                            Additional Costs (Optional)
+                            <span class="collapse-icon">+</span>
+                        </h2>
+                        <div class="collapsible-content">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="packing-cost">Packing Materials</label>
+                                    <div class="input-with-prefix">
+                                        <span class="prefix">$</span>
+                                        <input type="number" id="packing-cost" value="0.50" step="0.01" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="labor-cost">Labor Cost per Order</label>
+                                    <div class="input-with-prefix">
+                                        <span class="prefix">$</span>
+                                        <input type="number" id="labor-cost" value="1.00" step="0.01" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="calculate-btn" class="btn btn-primary">Calculate & Compare</button>
+                        <button id="save-preset-btn" class="btn btn-secondary">Save as Preset</button>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section">
+                    <div class="comparison-cards">
+                        <div class="card comparison-card fbs-card">
+                            <div class="card-header">
+                                <h3>FBS</h3>
+                                <span class="badge">Fulfilled by Seller</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="cost-breakdown">
+                                    <div class="cost-item">
+                                        <span>Shipping Label</span>
+                                        <span id="fbs-label">$6.22</span>
+                                    </div>
+                                    <div class="cost-item">
+                                        <span>Packing Materials</span>
+                                        <span id="fbs-packing">$0.50</span>
+                                    </div>
+                                    <div class="cost-item">
+                                        <span>Labor</span>
+                                        <span id="fbs-labor">$1.00</span>
+                                    </div>
+                                </div>
+                                <div class="total-cost">
+                                    <span>Total Cost</span>
+                                    <span id="fbs-total" class="total-amount">$7.72</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <p>You handle: Packing, labeling, carrier pickup</p>
+                            </div>
+                        </div>
+
+                        <div class="card comparison-card fbt-card">
+                            <div class="card-header">
+                                <h3>FBT</h3>
+                                <span class="badge">Fulfilled by TikTok</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="cost-breakdown">
+                                    <div class="cost-item">
+                                        <span>Fulfillment Fee (<span id="fbt-qty-label">1 unit</span>)</span>
+                                        <span id="fbt-fulfillment">$4.75</span>
+                                    </div>
+                                    <div class="cost-item subtle">
+                                        <span>Weight Tier</span>
+                                        <span id="fbt-tier">1-2 lb</span>
+                                    </div>
+                                </div>
+                                <div class="total-cost">
+                                    <span>Total Cost</span>
+                                    <span id="fbt-total" class="total-amount">$4.75</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <p>TikTok handles: Pick, pack, ship, free shipping badge</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card savings-card" id="savings-card">
+                        <div class="savings-content">
+                            <div class="savings-icon" id="savings-icon">&#10003;</div>
+                            <div class="savings-text">
+                                <h3 id="savings-title">FBT Saves You Money!</h3>
+                                <p id="savings-amount" class="savings-highlight">$2.97 per order</p>
+                                <p id="savings-percent" class="savings-detail">38.5% cheaper than FBS</p>
+                            </div>
+                        </div>
+                        <div class="savings-breakdown">
+                            <div class="breakdown-item">
+                                <span>Monthly savings (100 orders)</span>
+                                <span id="monthly-savings">$297.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Yearly savings (1200 orders)</span>
+                                <span id="yearly-savings">$3,564.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Multi-Unit Analysis</h2>
+                        <table class="rate-table">
+                            <thead>
+                                <tr>
+                                    <th>Units</th>
+                                    <th>FBT per Unit</th>
+                                    <th>FBT Total</th>
+                                    <th>vs FBS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="multi-unit-table">
+                                <tr>
+                                    <td>1</td>
+                                    <td>$4.75</td>
+                                    <td>$4.75</td>
+                                    <td class="positive">-$2.97</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>$3.80</td>
+                                    <td>$7.60</td>
+                                    <td class="positive">-$6.84</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>$3.60</td>
+                                    <td>$10.80</td>
+                                    <td class="positive">-$12.36</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>$3.40</td>
+                                    <td>$13.60</td>
+                                    <td class="positive">-$17.28</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="export-btn" class="btn btn-secondary">Export to CSV</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Rate Card Editor -->
+            <section class="rate-card-section">
+                <div class="card">
+                    <h2 class="collapsible-header" id="rate-card-header">
+                        FBT Rate Card Editor
+                        <span class="collapse-icon">+</span>
+                    </h2>
+                    <div class="collapsible-content" id="rate-card-content">
+                        <p class="help-text">Edit the rates below when TikTok updates their pricing</p>
+                        <table class="rate-table editable-table" id="rate-card-table">
+                            <thead>
+                                <tr>
+                                    <th>Weight Tier</th>
+                                    <th>Single Unit</th>
+                                    <th>2 Units</th>
+                                    <th>3 Units</th>
+                                    <th>4+ Units</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div class="rate-card-actions">
+                            <button id="save-rates-btn" class="btn btn-primary">Save Rates</button>
+                            <button id="reset-rates-btn" class="btn btn-secondary">Reset to Default</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Saved Presets -->
+            <section class="presets-section">
+                <div class="card">
+                    <h2 class="collapsible-header" id="presets-header">
+                        Saved Product Presets
+                        <span class="collapse-icon">+</span>
+                    </h2>
+                    <div class="collapsible-content" id="presets-content">
+                        <div id="presets-list" class="presets-list">
+                            <!-- Populated by JavaScript -->
+                            <p class="empty-state">No saved presets yet. Save your first product above!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>TikTok Shop FBS vs FBT Calculator | Rates effective January 2026</p>
+            <p class="disclaimer">Note: Rates are estimates based on TikTok's published rate cards. Actual fees may vary.</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/rateCard.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+</html>
